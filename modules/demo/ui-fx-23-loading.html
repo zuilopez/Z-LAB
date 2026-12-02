@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>CTD Loading — 3 FX tên trang</title>
+<style>
+:root{--bg:#d3d3d9;--tx:#16171c;--th:#e5322d;--mut:#6b6b78}
+body.dk{--bg:#111113;--tx:#f2f2f4;--mut:#9a9aa8}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:500 13px/1.4 ui-monospace,Menlo,Consolas,monospace;display:grid;grid-template-rows:auto 1fr auto;transition:background .3s}
+header,footer{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;padding:14px}
+button{font:inherit;color:var(--tx);background:transparent;border:1px solid color-mix(in srgb,var(--tx) 30%,transparent);padding:6px 12px;cursor:pointer;letter-spacing:.08em;text-transform:uppercase}
+button[aria-pressed=true]{background:var(--th);border-color:var(--th);color:#fff}
+main{display:grid;place-items:center;position:relative}
+#t{font:900 clamp(44px,9vw,120px)/1 "Arial Black",Impact,system-ui,sans-serif;letter-spacing:-.03em;white-space:nowrap;display:flex}
+#t span{display:inline-block}
+.bar{position:absolute;left:50%;top:calc(50% + clamp(36px,6vw,80px));width:min(420px,60vw);height:2px;background:color-mix(in srgb,var(--tx) 14%,transparent);transform:translateX(-50%);overflow:hidden}
+.bar i{position:absolute;inset:0;background:var(--th);transform-origin:left;transform:scaleX(0)}
+.lbl{position:absolute;left:50%;top:calc(50% + clamp(48px,7vw,96px));transform:translateX(-50%);font-size:11px;letter-spacing:.5em;color:var(--mut)}
+/* Reel */
+.reel{height:1em;overflow:hidden;position:relative}.reel b{display:block;font-weight:inherit;will-change:transform}
+small{color:var(--mut)}
+</style></head><body>
+<header><b>Loading · tên trang</b>
+<button data-fx="reel" aria-pressed="true">Reel</button><button data-fx="blur" aria-pressed="false">Blur</button><button data-fx="cipher" aria-pressed="false">Cipher</button>
+<button id="rp">↻ Chạy lại</button><button id="dk">Sáng / tối</button></header>
+<main><div id="t" aria-label="COUNTDOWN"></div><div class="bar"><i id="b"></i></div><div class="lbl" id="l">LOADING</div></main>
+<footer><small id="n"></small></footer>
+<script>
+const W='COUNTDOWN',T=document.getElementById('t'),B=document.getElementById('b'),N=document.getElementById('n');
+const G='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+<>/';let fx='reel',run=0;
+const ease=x=>1-Math.pow(1-x,3),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const info={reel:'Reel: mỗi chữ là một cuộn chữ chạy từ trên xuống rồi dừng đúng chữ, dừng lần lượt từ trái sang phải.',blur:'Blur: chữ mờ và giãn rộng, thu về sát và nét dần, từ giữa lan ra hai bên.',cipher:'Cipher: chữ nhảy ký tự ngẫu nhiên rồi chốt dần từng chữ, kèm nhấp sáng khi chốt.'};
+function bar(d,id){const t0=performance.now();(function f(){if(id!==run)return;const p=Math.min(1,(performance.now()-t0)/d);B.style.transform='scaleX('+ease(p)+')';if(p<1)requestAnimationFrame(f)})()}
+async function play(){const id=++run;N.textContent=info[fx];T.innerHTML='';B.style.transform='scaleX(0)';document.getElementById('l').style.opacity=1;
+ const S=[...W].map(c=>{const s=document.createElement('span');T.appendChild(s);return s});bar(2400,id);
+ if(fx==='reel'){S.forEach((s,i)=>{s.textContent=W[i];const w=s.getBoundingClientRect().width;s.textContent='';s.style.width=w+'px';s.style.textAlign='center'});S.forEach((s,i)=>{const r=document.createElement('div');r.className='reel';const b=document.createElement('b');const n=10+i*2,seq=[];for(let k=0;k<n;k++)seq.push(G[Math.random()*G.length|0]);seq.push(W[i]);b.innerHTML=seq.map(c=>'<div style="height:1em">'+c+'</div>').join('');r.appendChild(b);s.appendChild(r);
+   const H=r.offsetHeight||1,end=-(n)*H;b.style.transform='translateY(0)';b.animate([{transform:'translateY(0)'},{transform:'translateY('+end+'px)'}],{duration:900+i*170,easing:'cubic-bezier(.2,.7,.2,1)',fill:'forwards'})})}
+ else if(fx==='blur'){const m=(S.length-1)/2;S.forEach((s,i)=>{s.textContent=W[i];const d=Math.abs(i-m)*110;s.animate([{opacity:0,filter:'blur(18px)',transform:'translateY(18px) scale(1.5)',letterSpacing:'.4em'},{opacity:1,filter:'blur(0)',transform:'none',letterSpacing:'0'}],{duration:1100,delay:d,easing:'cubic-bezier(.2,.8,.2,1)',fill:'both'})})}
+ else{const lock=S.map((_,i)=>500+i*190);const t0=performance.now();S.forEach(s=>s.style.opacity=.6);
+  await new Promise(res=>{let last=0;(function f(now){if(id!==run)return res();const t=now-t0;let done=0;S.forEach((s,i)=>{if(t>=lock[i]){if(s.textContent!==W[i]){s.textContent=W[i];s.style.opacity=1;s.animate([{color:'#e5322d',textShadow:'0 0 18px #e5322d'},{color:'inherit',textShadow:'none'}],{duration:450})}done++}else if(t-last>50||!s.textContent)s.textContent=G[Math.random()*G.length|0]});if(t-last>50)last=t;done<S.length?requestAnimationFrame(f):res()})(performance.now())})}
+}
+document.querySelectorAll('[data-fx]').forEach(b=>b.onclick=()=>{fx=b.dataset.fx;document.querySelectorAll('[data-fx]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));play()});
+document.getElementById('rp').onclick=play;document.getElementById('dk').onclick=()=>document.body.classList.toggle('dk');
+play();
+</script></body></html>

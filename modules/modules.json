@@ -1,6 +1,6 @@
 {
  "version": "v.01",
- "updated": "2026-11-26",
+ "updated": "2026-12-02",
  "modules": [
   {
    "id": "ui-fnt-01",
@@ -691,6 +691,23 @@
     "hover"
    ],
    "src": []
+  },
+  {
+   "id": "ui-fx-23",
+   "code": "UI-FX-23",
+   "name": "Loading · tên trang (Reel / Blur / Cipher)",
+   "layer": "UI",
+   "group": "Effect",
+   "status": "stable",
+   "desc": "Tên trang hiện ra lúc Loading bằng 1 trong 3 kiểu chữ động: Reel (cuộn chữ dừng lần lượt), Blur (mờ giãn rồi nét dần từ giữa ra), Cipher (nhảy ký tự rồi chốt dần). Trong CTD mỗi lần load xoay vòng đủ cả 3 theo túi xáo trộn, không lặp liên tiếp.",
+   "params": "demo: modules/demo/ui-fx-23-loading.html\nreel: mỗi chữ trễ thêm 170ms\nblur: trễ 110ms theo khoảng cách tới giữa\ncipher: chốt mỗi chữ cách 190ms, nhấp sáng khi chốt\nCTD: ldP = danh sách FX cho tên trang, xoay vòng bằng túi xáo trộn (ctd_ldbag)",
+   "tags": [
+    "motion",
+    "kinetic"
+   ],
+   "src": [
+    "CTD"
+   ]
   },
   {
    "id": "dt-in-01",

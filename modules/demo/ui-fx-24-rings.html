@@ -133,7 +133,7 @@ void main(){
 
 {
 const $ = id => document.getElementById(id), KEY = 'zlab_fx24';
-const DEF = {pace:8, stroke:6, rc:310, gap:200, blur:28, maskw:93, feather:200, scat:36, noise:7, open:3, calm:60, bg:1, cols:['#ffffff', '#0a0a0a', '#d6f04a', '#ff5fae'], grad:{}};
+const DEF = {pace:8, stroke:6, rc:310, gap:180, blur:28, maskw:93, feather:200, scat:0, noise:5, open:3, calm:60, bg:1, cols:['#ffffff', '#0a0a0a', '#d6f04a', '#ff5fae'], grad:{}};
 const G0 = [[{p:0, c:0}, {p:.5, c:2}, {p:.75, c:3}], [{p:0, c:1}, {p:.5, c:3}, {p:.75, c:2}, {p:1, c:0}], [{p:0, c:2}, {p:.5, c:3}, {p:1, c:0}], [{p:0, c:3}, {p:.5, c:2}, {p:1, c:0}]];
 const copy = o => JSON.parse(JSON.stringify(o));
 let P = copy(DEF); try { P = Object.assign(P, JSON.parse(localStorage.getItem(KEY) || '{}')) } catch (e) {}
@@ -145,7 +145,7 @@ const STEPS = [
   {n:'Làm mềm', t:'Làm mờ các vòng. Mép vòng thành dải xám chuyển dần, đây là thứ để đổ màu ở bước 5.', a:'After Effects: Fast Box Blur, Blur Radius 30.', c:[['blur', 'Độ mềm', 3, 80, 1, '']]},
   {n:'Cắt hai bên', t:'Hai hình bầu dục khoét bên trái và bên phải, để trống chỗ đặt logo và chữ.', a:'After Effects: 2 mask Ellipse, Subtract, Feather 200.', c:[['maskw', 'Độ rộng vết cắt', 20, 110, 1, '%'], ['feather', 'Độ mềm mép cắt', 20, 600, 10, '']]},
   {n:'Đổ gradient', t:'Đổi độ sáng thành màu: chỗ tối lấy màu bên trái thanh, chỗ sáng nhất lấy màu bên phải. Kéo mốc để đổi, bấm vào khoảng trống trên thanh để thêm mốc.', a:'After Effects: CC Toner, Pentone.', g:1, c:[]},
-  {n:'Hạt', t:'Xô lệch từng điểm ảnh rồi thêm nhiễu sáng, đổi liên tục nên hạt chuyển động.', a:'After Effects: Scatter 60 và Noise HLS 8.', c:[['scat', 'Độ xô hạt', 0, 140, 2, ''], ['noise', 'Nhiễu sáng', 0, 40, 1, '%']]},
+  {n:'Hạt', t:'Thêm nhiễu sáng đổi liên tục nên hạt chuyển động. Kéo Độ xô hạt lên nếu muốn hạt thô như video gốc.', a:'After Effects: Scatter 60 và Noise HLS 8.', c:[['scat', 'Độ xô hạt', 0, 140, 2, ''], ['noise', 'Nhiễu sáng', 0, 40, 1, '%']]},
   {n:'Mở từ giữa', t:'Lúc vào trận, các vòng hiện dần từ vòng giữa ra tới mép màn hình.', a:'Phần thêm cho EPT, không có trong video.', o:1, c:[['open', 'Thời gian mở', .5, 10, .5, ' s']]},
   {n:'Dịu sau chữ', t:'Giảm độ sáng của vòng ở vùng có chữ để chữ luôn đọc được.', a:'Phần thêm cho EPT, không có trong video.', c:[['calm', 'Mức giảm sáng', 0, 100, 5, '%']]}
 ];

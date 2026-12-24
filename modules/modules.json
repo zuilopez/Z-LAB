@@ -1,5 +1,5 @@
 {
- "version": "v.01b",
+ "version": "v.01c",
  "updated": "2026-12-24",
  "modules": [
   {
@@ -717,7 +717,7 @@
    "group": "Effect",
    "status": "stable",
    "desc": "Nền vòng sáng mềm nở từ tâm, lặp không điểm nối, đổ màu bằng gradient lấy từ palette, có hạt chuyển động. Trang demo dựng theo 8 bước, chỉnh được từng bước.",
-   "params": "demo: modules/demo/ui-fx-24-rings.html\n1 một vòng nở: pace 8 s/nhịp, nét 6% cỡ vòng\n2 nhân vòng: cách nhau 180\n3 làm mềm: 28\n4 cắt hai bên: rộng 93%, mềm mép 200\n5 đổ gradient: mốc {p: 0-1, c: màu palette hoặc hex}, kéo được\n6 hạt: xô 0, nhiễu 5%\n7 mở từ giữa: 3 s\n8 dịu sau chữ: 60%\nđơn vị độ dài: khung cao 1920 · cần WebGL\ncode: Rings(canvas), gradUI(host, opts), gradLut(stops, cols)\nnguồn: tutorial Masd*Lab, youtube d4aMDPr24KM",
+   "params": "demo: modules/demo/ui-fx-24-rings.html\n1 một vòng nở: pace 8 s/nhịp, nét 6% cỡ vòng\n2 nhân vòng: cách nhau 180\n3 làm mềm: 28\n4 cắt hai bên: rộng 93%, mềm mép 200\n5 đổ gradient: mốc {p: 0-1, c: màu palette hoặc hex}, kéo được; nền đen: đen 0, chính .466, phụ .752, trắng 1\n6 hạt: xô 0, nhiễu 5%\n7 mở từ giữa: 3 s\n8 dịu sau chữ: 60%\nđơn vị độ dài: khung cao 1920 · cần WebGL\ncode: Rings(canvas), gradUI(host, opts), gradLut(stops, cols)\nnguồn: tutorial Masd*Lab, youtube d4aMDPr24KM",
    "tags": [
     "motion",
     "gradient",

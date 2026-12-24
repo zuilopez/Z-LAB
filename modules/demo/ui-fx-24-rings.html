@@ -134,7 +134,7 @@ void main(){
 {
 const $ = id => document.getElementById(id), KEY = 'zlab_fx24';
 const DEF = {pace:8, stroke:6, rc:310, gap:180, blur:28, maskw:93, feather:200, scat:0, noise:5, open:3, calm:60, bg:1, cols:['#ffffff', '#0a0a0a', '#d6f04a', '#ff5fae'], grad:{}};
-const G0 = [[{p:0, c:0}, {p:.5, c:2}, {p:.75, c:3}], [{p:0, c:1}, {p:.5, c:3}, {p:.75, c:2}, {p:1, c:0}], [{p:0, c:2}, {p:.5, c:3}, {p:1, c:0}], [{p:0, c:3}, {p:.5, c:2}, {p:1, c:0}]];
+const G0 = [[{p:0, c:0}, {p:.5, c:2}, {p:.75, c:3}], [{p:0, c:1}, {p:.466, c:2}, {p:.752, c:3}, {p:1, c:0}], [{p:0, c:2}, {p:.5, c:3}, {p:1, c:0}], [{p:0, c:3}, {p:.5, c:2}, {p:1, c:0}]];
 const copy = o => JSON.parse(JSON.stringify(o));
 let P = copy(DEF); try { P = Object.assign(P, JSON.parse(localStorage.getItem(KEY) || '{}')) } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(P)) } catch (e) {} };
